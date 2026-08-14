@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="india-light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartClaim — Your Health Your Responsibility | Autonomous AI Claim Verification & Policy Advisor</title>
+  <meta name="description" content="Upload medical documents step-by-step for instant AI agent verification and claim approval. Compare top Indian health insurance policies to find the best 2-3 plans with multilingual voice assistance.">
+  <meta name="keywords" content="SmartClaim, Health Insurance, AI Claim Verification, Insurance Advisor, India Health Insurance, Multilingual InsurTech">
+
+  <!-- Google Fonts: Inter, Outfit, Noto Sans Indian scripts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Tricolor Ribbon Accent -->
+  <div class="tricolor-ribbon"></div>
+
+  <!-- Global Header -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo">
+        <div class="chakra-icon-wrap">
+          <svg class="ashoka-chakra" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="45" stroke="#0a1931" stroke-width="4"/>
+            <circle cx="50" cy="50" r="12" fill="#ff6f00"/>
+            <circle cx="50" cy="50" r="8" fill="#ffffff"/>
+            <circle cx="50" cy="50" r="4" fill="#0a1931"/>
+            <!-- 24 Spokes -->
+            <g stroke="#0a1931" stroke-width="1.8">
+              <line x1="50" y1="5" x2="50" y2="95"/>
+              <line x1="5" y1="50" x2="95" y2="50"/>
+              <line x1="18.2" y1="18.2" x2="81.8" y2="81.8"/>
+              <line x1="18.2" y1="81.8" x2="81.8" y2="18.2"/>
+              <line x1="28.4" y1="8.2" x2="71.6" y2="91.8"/>
+              <line x1="8.2" y1="28.4" x2="91.8" y2="71.6"/>
+              <line x1="71.6" y1="8.2" x2="28.4" y2="91.8"/>
+              <line x1="91.8" y1="28.4" x2="8.2" y2="71.6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-name">SmartClaim<span class="brand-suffix">.in</span></span>
+          <span class="brand-motto">Your Health • Your Responsibility</span>
+        </div>
+      </a>
+
+      <!-- Navigation Tabs -->
+      <nav class="header-nav" id="headerNav">
+        <a href="#claim-portal" class="nav-btn active" data-nav="claim">
+          <span class="nav-icon">📋</span>
+          <span>Submit & Verify Claim</span>
+        </a>
+        <a href="#policy-explainer" class="nav-btn" data-nav="explainer">
+          <span class="nav-icon">📄</span>
+          <span>Upload & Explain Policy</span>
+        </a>
+        <a href="#policy-advisor" class="nav-btn" data-nav="advisor">
+          <span class="nav-icon">🛡️</span>
+          <span>Find Best Insurance</span>
+        </a>
+        <a href="#multilingual-ai" class="nav-btn" data-nav="ai">
+          <span class="nav-icon">🗣️</span>
+          <span>AI Voice Assistant</span>
+        </a>
+      </nav>
+
+      <!-- Language & Voice Controls -->
+      <div class="header-controls">
+        <!-- Global Language Selector -->
+        <div class="lang-selector-group">
+          <label for="globalLangSelect" class="lang-label-icon" title="Choose Language">🌐</label>
+          <select id="globalLangSelect" class="lang-select" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+          </select>
+        </div>
+
+        <!-- Global Voice Audio Toggle -->
+        <button id="voiceMuteToggle" class="voice-mute-btn active" title="Voice Narration Enabled" aria-label="Toggle Voice Narration">
+          <span class="voice-icon">🔊</span>
+          <span class="voice-text">Voice On</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button id="themeToggleBtn" class="theme-btn" title="Toggle Theme" aria-label="Toggle Theme">
+          <span class="theme-icon">🇮🇳</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO BANNER -->
+    <section class="hero-banner">
+      <div class="container hero-inner">
+        <div class="hero-badge">
+          <span class="saffron-dot"></span>
+          <span id="heroBadgeText">Autonomous Multi-Agent Health Platform</span>
+          <span class="green-dot"></span>
+        </div>
+        <h1 class="hero-heading" id="mainHeroTitle">
+          Your Health Your Responsibility
+        </h1>
+        <p class="hero-tagline" id="mainHeroSubtitle">
+          Upload medical documents step-by-step with instant AI agent verification and transparent claim approval — or compare all top Indian insurance policies to get the <strong>top 2-3 best plans</strong> tailored for your family.
+        </p>
+
+        <div class="hero-quick-actions">
+          <a href="#claim-portal" class="btn btn-saffron btn-lg">
+            <span>📋 Submit Documents for Claim</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#policy-explainer" class="btn btn-navy btn-lg">
+            <span>📄 Upload & Understand Policy PDF</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </a>
+          <a href="#policy-advisor" class="btn btn-green btn-lg">
+            <span>🛡️ Find Best Insurance For Me</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: SEQUENTIAL DOCUMENT UPLOAD & AI AGENT VERIFICATION -->
+    <section class="claim-portal-section" id="claim-portal">
+      <div class="container">
+        <div class="section-title-wrap text-center">
+          <span class="pill-tag saffron">Step-by-Step Sequential Verification</span>
+          <h2 class="section-main-title" id="claimSectionTitle">Document Submission & Autonomous Agent Verification</h2>
+          <p class="section-desc" id="claimSectionDesc">
+            To ensure zero fraud and 100% claim accuracy, each document is verified sequentially by specialized AI agents. You can only proceed to the next document once the previous document is verified.
+          </p>
+        </div>
+
+        <!-- Quick Sample Case Selector & Master Auto-Action -->
+        <div class="sample-case-bar">
+          <span class="sample-label">⚡ Quick Fill Sample Case:</span>
+          <button class="sample-pill-btn active" data-sample="kulkarni_knee">
+            <span>Case 1: Aditya Kulkarni Knee Surgery (₹1,53,250 - 100% Approved)</span>
+          </button>
+          <button class="sample-pill-btn" data-sample="appendicitis">
+            <span>Case 2: Appendectomy (₹1,45,000 - Partial)</span>
+          </button>
+          <button class="sample-pill-btn" data-sample="dengue">
+            <span>Case 3: Dengue Inpatient (₹78,000)</span>
+          </button>
+          <button class="sample-pill-btn" data-sample="cataract">
+            <span>Case 4: Cataract Surgery (₹65,000)</span>
+          </button>
+          <button class="sample-pill-btn" data-sample="duplicate">
+            <span>Case 5: Duplicate Knee Claim (Fraud Flag)</span>
+          </button>
+          <button class="sample-pill-btn auto-all" id="autoVerifyAllBtn">
+            <span>🚀 Auto-Verify All & Show Final Outcome</span>
+          </button>
+          <button class="sample-pill-btn reset" id="resetClaimWorkflowBtn">
+            <span>🔄 Reset</span>
+          </button>
+        </div>
+
+        <!-- Master All-in-One Claim PDF Upload Banner -->
+        <div class="master-upload-banner" id="masterUploadBanner">
+          <div class="master-upload-inner">
+            <div class="master-upload-left">
+              <span class="pill-tag green">⚡ 1-Click Instant Full Processing</span>
+              <h3>Upload Complete Claim PDF Package (All-in-One)</h3>
+              <p>Have a single PDF containing your policy, hospital bill, discharge summary, and lab reports? Upload it here to let all 4 AI agents automatically verify the complete claim sequentially in seconds and deliver your final outcome.</p>
+            </div>
+            <div class="master-dropzone" id="masterDropzone">
+              <input type="file" id="masterFileInput" class="file-input-hidden" accept=".pdf,.png,.jpg,.jpeg" multiple>
+              <span class="upload-icon">📁</span>
+              <div class="master-drop-text">
+                <strong>Click to upload</strong> or drag & drop Claim PDF(s)
+              </div>
+              <span class="upload-hint">Supported: Multi-page PDF, JPG, PNG (Max 25MB)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stepper Progress Bar -->
+        <div class="stepper-progress-wrap">
+          <div class="stepper-track">
+            <div class="stepper-fill" id="stepperFillBar" style="width: 25%;"></div>
+          </div>
+          <div class="stepper-steps">
+            <div class="step-item active" id="stepIndicator1">
+              <div class="step-circle">1</div>
+              <div class="step-label">Policy Schedule</div>
+            </div>
+            <div class="step-item locked" id="stepIndicator2">
+              <div class="step-circle">2</div>
+              <div class="step-label">Discharge Summary</div>
+            </div>
+            <div class="step-item locked" id="stepIndicator3">
+              <div class="step-circle">3</div>
+              <div class="step-label">Hospital Bills</div>
+            </div>
+            <div class="step-item locked" id="stepIndicator4">
+              <div class="step-circle">4</div>
+              <div class="step-label">Labs & Pharmacy</div>
+            </div>
+            <div class="step-item locked" id="stepIndicator5">
+              <div class="step-circle">✓</div>
+              <div class="step-label">Final Decision</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sequential Documents Cards Grid -->
+        <div class="sequential-upload-container">
+
+          <!-- DOCUMENT 1: POLICY SCHEDULE -->
+          <div class="doc-card active" id="docCard1">
+            <div class="doc-card-header">
+              <div class="doc-header-left">
+                <span class="doc-step-num">Step 1 of 4</span>
+                <h3 class="doc-title">📜 Insurance Policy Schedule / Health Card</h3>
+              </div>
+              <span class="doc-status-badge pending" id="docStatus1">Awaiting Upload</span>
+            </div>
+            <div class="doc-card-body">
+              <p class="doc-instruction">
+                Upload your active Health Insurance Policy schedule or TPA e-Card. The <strong>Policy Analysis Agent</strong> will verify your Sum Insured, validity dates, room rent limits, and waiting period clauses.
+              </p>
+              
+              <!-- Validation Alert Message Box (Shown if user clicks verify without uploading) -->
+              <div class="doc-upload-alert d-none" id="uploadAlert1">
+                ⚠️ <span class="alert-msg-text">Please upload your Policy Schedule document first!</span>
+              </div>
+
+              <div class="upload-dropzone" id="dropzone1">
+                <input type="file" id="fileInput1" class="file-input-hidden" accept=".pdf,.png,.jpg,.jpeg">
+                <div class="dropzone-content">
+                  <span class="upload-icon">📤</span>
+                  <div class="upload-text">
+                    <strong>Click to upload</strong> or drag & drop Policy Schedule PDF/Image
+                  </div>
+                  <span class="upload-hint">Supported: PDF, JPG, PNG (Max 10MB)</span>
+                </div>
+                <div class="file-selected-box d-none" id="fileBox1">
+                  <span class="file-icon">📄</span>
+                  <span class="file-name" id="fileName1">policy_schedule_apollo.pdf</span>
+                  <span class="file-size">1.4 MB</span>
+                </div>
+              </div>
+
+              <!-- Live Verification Scan Animation Box -->
+              <div class="scan-anim-box d-none" id="scanBox1">
+                <div class="scan-beam"></div>
+                <div class="scan-text">
+                  <span class="spinner-inline"></span>
+                  <span id="scanLog1">Agent 01: Extracting text & validating policy schedule in ChromaDB...</span>
+                </div>
+              </div>
+
+              <!-- Verification Result Box -->
+              <div class="verif-result-box d-none" id="verifResult1">
+                <div class="verif-row">
+                  <span>✅ <strong>Policy Status:</strong> <span class="text-green" id="vPolicyStatus">Active (34 Months)</span></span>
+                  <span><strong>Sum Insured:</strong> <span id="vPolicySi">₹5,00,000</span></span>
+                  <span><strong>Room Rent Cap:</strong> <span id="vPolicyRoom">₹5,000/day (Clause 4.2)</span></span>
+                </div>
+                <div class="agent-voice-snip">
+                  <span class="agent-avatar-mini">🤖</span>
+                  <p id="vPolicyVoice">"Policy verified successfully! Policy active for 34 months. Step 2 unlocked."</p>
+                </div>
+              </div>
+
+              <div class="doc-card-footer">
+                <button class="btn btn-navy" id="verifyBtn1">
+                  <span>⚡ Verify Document 1 via AI Agent</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOCUMENT 2: DISCHARGE SUMMARY -->
+          <div class="doc-card locked" id="docCard2">
+            <div class="doc-card-header">
+              <div class="doc-header-left">
+                <span class="doc-step-num">Step 2 of 4</span>
+                <h3 class="doc-title">🏥 Hospital Discharge Summary</h3>
+              </div>
+              <span class="doc-status-badge locked" id="docStatus2">🔒 Locked (Complete Step 1)</span>
+            </div>
+            <div class="doc-card-body">
+              <p class="doc-instruction">
+                Upload your official Discharge Summary issued by the hospital. The <strong>Medical Validation Agent</strong> will cross-verify the diagnosis (ICD-10 code), duration of hospital stay, and clinical necessity.
+              </p>
+
+              <!-- Validation Alert Message Box -->
+              <div class="doc-upload-alert d-none" id="uploadAlert2">
+                ⚠️ <span class="alert-msg-text">Please upload your Hospital Discharge Summary first!</span>
+              </div>
+
+              <div class="upload-dropzone disabled" id="dropzone2">
+                <input type="file" id="fileInput2" class="file-input-hidden" accept=".pdf,.png,.jpg,.jpeg" disabled>
+                <div class="dropzone-content">
+                  <span class="upload-icon">🔒</span>
+                  <div class="upload-text"><strong>Upload Locked</strong> &bull; Complete Document 1 verification first</div>
+                </div>
+                <div class="file-selected-box d-none" id="fileBox2">
+                  <span class="file-icon">📄</span>
+                  <span class="file-name" id="fileName2">discharge_summary_apollo.pdf</span>
+                  <span class="file-size">2.1 MB</span>
+                </div>
+              </div>
+
+              <div class="scan-anim-box d-none" id="scanBox2">
+                <div class="scan-beam"></div>
+                <div class="scan-text">
+                  <span class="spinner-inline"></span>
+                  <span id="scanLog2">Agent 02: Validating diagnosis & ICD-10 medical necessity codes...</span>
+                </div>
+              </div>
+
+              <div class="verif-result-box d-none" id="verifResult2">
+                <div class="verif-row">
+                  <span>✅ <strong>Diagnosis:</strong> <span class="text-green" id="vDiagnosis">Acute Appendicitis (ICD-10 K35.80)</span></span>
+                  <span><strong>Stay Duration:</strong> <span id="vStay">3 Days Inpatient</span></span>
+                  <span><strong>Treating Doctor:</strong> <span id="vDoctor">Dr. A. K. Sharma (Reg #49102)</span></span>
+                </div>
+                <div class="agent-voice-snip">
+                  <span class="agent-avatar-mini">🩺</span>
+                  <p id="vMedicalVoice">"Discharge summary validated. Medically necessary inpatient admission confirmed. Step 3 unlocked."</p>
+                </div>
+              </div>
+
+              <div class="doc-card-footer">
+                <button class="btn btn-navy" id="verifyBtn2" disabled>
+                  <span>⚡ Verify Document 2 via AI Agent</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOCUMENT 3: FINAL ITEMIZED HOSPITAL BILL -->
+          <div class="doc-card locked" id="docCard3">
+            <div class="doc-card-header">
+              <div class="doc-header-left">
+                <span class="doc-step-num">Step 3 of 4</span>
+                <h3 class="doc-title">🧾 Final Itemized Hospital Bill & Receipts</h3>
+              </div>
+              <span class="doc-status-badge locked" id="docStatus3">🔒 Locked (Complete Step 2)</span>
+            </div>
+            <div class="doc-card-body">
+              <p class="doc-instruction">
+                Upload the final detailed hospital tax invoice. The <strong>Fraud Detection & Tariff Agent</strong> will scan for duplicate invoice hashes across insurers and compare room charges against policy limits.
+              </p>
+
+              <!-- Validation Alert Message Box -->
+              <div class="doc-upload-alert d-none" id="uploadAlert3">
+                ⚠️ <span class="alert-msg-text">Please upload your Final Hospital Bill first!</span>
+              </div>
+
+              <div class="upload-dropzone disabled" id="dropzone3">
+                <input type="file" id="fileInput3" class="file-input-hidden" accept=".pdf,.png,.jpg,.jpeg" disabled>
+                <div class="dropzone-content">
+                  <span class="upload-icon">🔒</span>
+                  <div class="upload-text"><strong>Upload Locked</strong> &bull; Complete Document 2 verification first</div>
+                </div>
+                <div class="file-selected-box d-none" id="fileBox3">
+                  <span class="file-icon">📄</span>
+                  <span class="file-name" id="fileName3">final_hospital_bill_itemized.pdf</span>
+                  <span class="file-size">3.2 MB</span>
+                </div>
+              </div>
+
+              <div class="scan-anim-box d-none" id="scanBox3">
+                <div class="scan-beam"></div>
+                <div class="scan-text">
+                  <span class="spinner-inline"></span>
+                  <span id="scanLog3">Agent 03: Performing invoice perceptual hash scan & tariff auditing...</span>
+                </div>
+              </div>
+
+              <div class="verif-result-box d-none" id="verifResult3">
+                <div class="verif-row">
+                  <span>✅ <strong>Total Billed:</strong> <span class="text-saffron" id="vBilled">₹1,45,000</span></span>
+                  <span><strong>Fraud Risk Score:</strong> <span class="text-green" id="vFraudRisk">2.4% (Safe)</span></span>
+                  <span><strong>Room Type:</strong> <span id="vRoomType">Deluxe Room (₹9,500/day)</span></span>
+                </div>
+                <div class="agent-voice-snip">
+                  <span class="agent-avatar-mini">🛡️</span>
+                  <p id="vBillVoice">"Hospital bill verified. No duplicate invoice detected. Step 4 unlocked."</p>
+                </div>
+              </div>
+
+              <div class="doc-card-footer">
+                <button class="btn btn-navy" id="verifyBtn3" disabled>
+                  <span>⚡ Verify Document 3 via AI Agent</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOCUMENT 4: LAB REPORTS & PHARMACY SLIPS -->
+          <div class="doc-card locked" id="docCard4">
+            <div class="doc-card-header">
+              <div class="doc-header-left">
+                <span class="doc-step-num">Step 4 of 4</span>
+                <h3 class="doc-title">🔬 Diagnostic Lab Reports & Pharmacy Receipts</h3>
+              </div>
+              <span class="doc-status-badge locked" id="docStatus4">🔒 Locked (Complete Step 3)</span>
+            </div>
+            <div class="doc-card-body">
+              <p class="doc-instruction">
+                Upload pathology reports, radiological scans (CT/USG), and pharmacy drug slips. The <strong>Coverage Prediction Agent</strong> validates active medications and calculates final payable amounts.
+              </p>
+
+              <!-- Validation Alert Message Box -->
+              <div class="doc-upload-alert d-none" id="uploadAlert4">
+                ⚠️ <span class="alert-msg-text">Please upload your Diagnostic Lab & Pharmacy document first!</span>
+              </div>
+
+              <div class="upload-dropzone disabled" id="dropzone4">
+                <input type="file" id="fileInput4" class="file-input-hidden" accept=".pdf,.png,.jpg,.jpeg" disabled>
+                <div class="dropzone-content">
+                  <span class="upload-icon">🔒</span>
+                  <div class="upload-text"><strong>Upload Locked</strong> &bull; Complete Document 3 verification first</div>
+                </div>
+                <div class="file-selected-box d-none" id="fileBox4">
+                  <span class="file-icon">📄</span>
+                  <span class="file-name" id="fileName4">lab_reports_usg_pharmacy.pdf</span>
+                  <span class="file-size">1.8 MB</span>
+                </div>
+              </div>
+
+              <div class="scan-anim-box d-none" id="scanBox4">
+                <div class="scan-beam"></div>
+                <div class="scan-text">
+                  <span class="spinner-inline"></span>
+                  <span id="scanLog4">Agent 04: Verifying pathology markers & computing itemized math...</span>
+                </div>
+              </div>
+
+              <div class="verif-result-box d-none" id="verifResult4">
+                <div class="verif-row">
+                  <span>✅ <strong>Pathology Check:</strong> <span class="text-green" id="vPathology">Confirmed (USG & Labs Valid)</span></span>
+                  <span><strong>Pharmacy Itemization:</strong> <span id="vPharmacy">₹23,500 Payable</span></span>
+                  <span><strong>Non-Medical Items:</strong> <span class="text-red" id="vConsumables">₹5,000 Excluded</span></span>
+                </div>
+                <div class="agent-voice-snip">
+                  <span class="agent-avatar-mini">🧮</span>
+                  <p id="vLabVoice">"All 4 documents verified! Ready to synthesize final claim adjudication."</p>
+                </div>
+              </div>
+
+              <div class="doc-card-footer">
+                <button class="btn btn-navy" id="verifyBtn4" disabled>
+                  <span>⚡ Verify Document 4 via AI Agent</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- FINAL ADJUDICATION VERDICT CARD (Generated when all 4 are verified) -->
+        <div class="final-verdict-card d-none" id="finalVerdictCard">
+          <div class="verdict-banner-header">
+            <div class="verdict-status-box">
+              <span class="verdict-badge" id="vFinalStatusBadge">Claim Approved</span>
+              <span class="verdict-id" id="vFinalClaimId">Claim ID: CLM-IN-89210</span>
+            </div>
+            <div class="verdict-actions-top">
+              <button class="btn btn-speak" id="readVerdictVoiceBtn">
+                <span class="speaker-icon">🔊</span>
+                <span id="voiceBtnText">Listen in Current Language</span>
+              </button>
+              <button class="btn btn-outline-white btn-sm" id="downloadVerdictPdfBtn">
+                <span>📄 Download Settlement Letter</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Payout Summary Metrics -->
+          <div class="verdict-metrics-grid">
+            <div class="v-metric">
+              <span class="v-label">Total Claim Billed</span>
+              <strong class="v-val" id="vFinalBilled">₹1,45,000</strong>
+            </div>
+            <div class="v-metric highlight-approved">
+              <span class="v-label">Approved Settlement Payout</span>
+              <strong class="v-val approved" id="vFinalApproved">₹1,12,000</strong>
+            </div>
+            <div class="v-metric highlight-disallowed">
+              <span class="v-label">Deduction / Copay Amount</span>
+              <strong class="v-val disallowed" id="vFinalDisallowed">₹33,000</strong>
+            </div>
+          </div>
+
+          <!-- Explanation Box in Selected Language -->
+          <div class="verdict-explanation-box">
+            <div class="exp-head">
+              <span class="exp-icon">💡</span>
+              <h4>Transparent Explanation in <span id="vLangName">English</span></h4>
+              <span class="exp-agent-tag">LangGraph Decision Agent</span>
+            </div>
+            <p class="exp-text" id="vFinalExplanationText">
+              Your claim has been partially approved for ₹1,12,000. Deductions of ₹18,000 were made because the Deluxe room tariff (₹9,500/day) exceeded your policy room rent cap of ₹5,000/day (Clause 4.2), applying proportionate deduction to surgical and nursing charges. ₹10,000 was deducted for your 10% voluntary copayment (Clause 6.1), and ₹5,000 for non-medical consumables (Clause 7.4).
+            </p>
+          </div>
+
+          <!-- Explain in Detail Action Trigger Button -->
+          <div class="explain-detail-trigger-wrap">
+            <button class="btn btn-saffron btn-block" id="explainDetailBtn">
+              <span class="btn-icon">🔍</span>
+              <span id="explainDetailBtnText">Explain in Detail (Deep NLP Legal & Math Breakdown)</span>
+              <span class="btn-spinner-inline d-none" id="detailSpinner"></span>
+            </button>
+          </div>
+
+          <!-- Deep Detailed Explanation Box (Generated via NLP model) -->
+          <div class="detailed-nlp-box d-none mt-3" id="detailedNlpBox">
+            <div class="detail-box-head">
+              <div class="detail-head-left">
+                <span class="nlp-pulse-dot"></span>
+                <h4>🧠 Deep NLP Legal & Mathematical Analysis (<span id="detailLangName">English</span>)</h4>
+              </div>
+              <!-- Dedicated Speaker Button on the Right Side -->
+              <button class="btn btn-speak btn-sm" id="speakDetailVoiceBtn" title="Listen to detailed explanation">
+                <span class="speaker-icon">🔊</span>
+                <span id="speakDetailBtnText">Listen to Detail</span>
+              </button>
+            </div>
+
+            <div class="detail-cards-grid" id="detailCardsGrid">
+              <!-- Dynamically populated 4 categories: Clause Breakdown, Math Calculation, Out-of-Pocket, Next Steps -->
+            </div>
+          </div>
+
+          <!-- Itemized Deductions Table -->
+          <div class="table-responsive mt-3">
+            <table class="verdict-table">
+              <thead>
+                <tr>
+                  <th>Billing Line Item</th>
+                  <th>Claimed (₹)</th>
+                  <th>Approved (₹)</th>
+                  <th>Deductions (₹)</th>
+                  <th>Policy Reason & Clause</th>
+                </tr>
+              </thead>
+              <tbody id="vItemizedTbody">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+    <!-- SECTION 2: UPLOAD INSURANCE POLICY FILE & AI POLICY EXPLAINER (NEW FEATURE) -->
+    <section class="policy-explainer-section" id="policy-explainer">
+      <div class="container">
+        <div class="section-title-wrap text-center">
+          <span class="pill-tag saffron">📄 Real-Time Policy Document Intelligence</span>
+          <h2 class="section-main-title">Upload & Understand Any Health Insurance Policy</h2>
+          <p class="section-desc">
+            Upload your health insurance policy schedule, proposal, or brochure (PDF/Image). Our AI analyzes the entire document and explains <strong>what this policy is for</strong>, <strong>how much you need to pay</strong>, and <strong>all policy rules & clauses</strong> clearly in your chosen language with voice narration.
+          </p>
+        </div>
+
+        <!-- Sample Policy Quick Selector -->
+        <div class="sample-case-bar">
+          <span class="sample-label">⚡ Quick Fill Sample Policy:</span>
+          <button class="sample-pill-btn policy-sample-btn active" data-policy="secureshield_optima">
+            <span>SecureShield Family Optima (₹10L SI)</span>
+          </button>
+          <button class="sample-pill-btn policy-sample-btn" data-policy="hdfc_optima">
+            <span>HDFC ERGO Optima Secure (₹25L SI)</span>
+          </button>
+          <button class="sample-pill-btn policy-sample-btn" data-policy="star_comprehensive">
+            <span>Star Health Comprehensive (₹10L SI)</span>
+          </button>
+          <button class="sample-pill-btn policy-sample-btn" data-policy="care_supreme">
+            <span>Care Supreme (₹10L SI)</span>
+          </button>
+          <button class="sample-pill-btn policy-sample-btn" data-policy="niva_reassure">
+            <span>Niva Bupa ReAssure 2.0 (₹10L SI)</span>
+          </button>
+        </div>
+
+        <!-- Policy File Upload Dropzone Banner -->
+        <div class="policy-upload-card">
+          <div class="policy-upload-grid">
+            <div class="policy-upload-info">
+              <span class="pill-tag green">Upload Policy Document</span>
+              <h3>Submit Any Insurance Policy PDF</h3>
+              <p>Upload your policy certificate, renewal schedule, or insurer terms. Our in-browser PDF AI will parse every clause, coverage sub-limit, premium cost, and waiting period automatically.</p>
+              <div class="policy-features-checklist">
+                <div>✓ Identifies who this policy is best suited for</div>
+                <div>✓ Calculates exact annual & monthly payable premium with GST</div>
+                <div>✓ Explains Room Rent capping, Copay, and Waiting Periods in 6 languages</div>
+                <div>✓ Interactive AI voice reads the entire policy breakdown</div>
+              </div>
+            </div>
+
+            <div class="policy-dropzone-wrap">
+              <div class="upload-dropzone policy-dropzone" id="policyDropzone">
+                <input type="file" id="policyFileInput" class="file-input-hidden" accept=".pdf,.png,.jpg,.jpeg">
+                <div class="dropzone-content" id="policyDropContent">
+                  <span class="upload-icon">📑</span>
+                  <div class="upload-text">
+                    <strong>Click to upload</strong> or drag & drop Policy Document PDF
+                  </div>
+                  <span class="upload-hint">Supports multi-page PDF, JPG, PNG (Max 20MB)</span>
+                </div>
+                <div class="file-selected-box d-none" id="policyFileBox">
+                  <span class="file-icon">📜</span>
+                  <span class="file-name" id="policyFileName">secureshield_policy_schedule.pdf</span>
+                  <span class="file-size">1.8 MB</span>
+                </div>
+              </div>
+
+              <button class="btn btn-saffron btn-block glow-btn mt-2" id="analyzePolicyFileBtn">
+                <span>🤖 Analyze Policy & Explain in Selected Language</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Policy Analysis & Deep Explanation Result Card -->
+        <div class="policy-explanation-result-card" id="policyAnalysisResultBox">
+          <div class="pol-exp-header">
+            <div class="pol-exp-title-area">
+              <span class="pill-tag saffron" id="polExpInsurerTag">SecureShield General Insurance</span>
+              <h3 class="pol-exp-name" id="polExpName">SecureShield Family Health Optima</h3>
+              <p class="pol-exp-sub" id="polExpSumInsuredText">Sum Insured: ₹10,00,000 Floater (+ ₹1,00,000 Cumulative Bonus)</p>
+            </div>
+
+            <div class="pol-exp-actions">
+              <!-- Right Side Speaker Button -->
+              <button class="btn btn-speak" id="speakPolicyAnalysisBtn" title="Listen to policy explanation">
+                <span class="speaker-icon">🔊</span>
+                <span id="speakPolicyBtnText">Listen to Policy Breakdown</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Financial Cost Payable Grid -->
+          <div class="policy-cost-breakdown-grid">
+            <div class="pol-cost-card highlight">
+              <span class="pol-cost-label">Annual Premium Payable</span>
+              <span class="pol-cost-val" id="polExpPremiumVal">₹14,200</span>
+              <span class="pol-cost-sub">Includes 18% GST</span>
+            </div>
+
+            <div class="pol-cost-card">
+              <span class="pol-cost-label">Monthly Cost Equivalent</span>
+              <span class="pol-cost-val" id="polExpMonthlyVal">~₹1,183</span>
+              <span class="pol-cost-sub">Per Month EMI Equivalent</span>
+            </div>
+
+            <div class="pol-cost-card">
+              <span class="pol-cost-label">Room Rent Eligibility</span>
+              <span class="pol-cost-val text-green" id="polExpRoomVal">Single Private AC</span>
+              <span class="pol-cost-sub" id="polExpRoomSub">Up to ₹10,000/day (1% SI)</span>
+            </div>
+
+            <div class="pol-cost-card">
+              <span class="pol-cost-label">Copayment (Out-of-Pocket)</span>
+              <span class="pol-cost-val text-green" id="polExpCopayVal">0% (Nil Co-Pay)</span>
+              <span class="pol-cost-sub">100% Insurer Direct Payout</span>
+            </div>
+          </div>
+
+          <!-- Structured 4-Category Explanation Grid in Active Language -->
+          <div class="pol-detailed-sections-grid" id="polDetailedSectionsGrid">
+            <!-- Dynamically populated 4 cards: What it is for, How much you pay, Key Rules, Inclusions/Exclusions -->
+          </div>
+
+          <!-- Top 2-3 Best Policies to Choose Comparison Section -->
+          <div class="pol-alternatives-wrap mt-4" id="polExpAlternativesWrap">
+            <div class="pol-alt-header">
+              <span class="pill-tag green">🏆 AI Policy Comparison & Selection</span>
+              <h3 class="pol-alt-title">Top 2 to 3 Best Insurance Policies to Choose in India</h3>
+              <p class="pol-alt-desc">
+                Comparing your analyzed policy against India's leading health insurers (HDFC ERGO, Care Health, Niva Bupa, Star Health, Tata AIG). Here are the <strong>top 3 best recommended policies to choose</strong>:
+              </p>
+            </div>
+            <div class="policy-rec-grid" id="polExpRecsGrid">
+              <!-- Dynamically populated 3 comparison cards -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: FIND BEST HEALTH INSURANCE POLICY ADVISOR -->
+    <section class="policy-advisor-section" id="policy-advisor">
+      <div class="container">
+        <div class="section-title-wrap text-center">
+          <span class="pill-tag green">AI Health Insurance Advisor</span>
+          <h2 class="section-main-title">Find the Best Health Insurance Policy for You</h2>
+          <p class="section-desc">
+            Confused about which policy to buy? Our AI analyzes <strong>all major Indian health insurers</strong> (HDFC ERGO, Star Health, Care, Niva Bupa, Tata AIG) and recommends the <strong>top 2 or 3 best tailored plans</strong> based on your age, family, and medical needs.
+          </p>
+        </div>
+
+        <div class="advisor-layout-grid">
+          <!-- Left: User Profile Form -->
+          <div class="advisor-card form-card">
+            <div class="card-head-bar">
+              <h3>👤 Tell Us Your Requirements</h3>
+              <span class="sub-hint">Takes under 30 seconds</span>
+            </div>
+
+            <!-- Quick Document Upload to Choose Best -->
+            <div class="advisor-quick-upload-box mb-3" id="advQuickUploadBox">
+              <div class="adv-upload-label">
+                <span>📄 <strong>Or Upload Existing Policy PDF / Image</strong> to Auto-Recommend Best Alternative Plans:</span>
+              </div>
+              <input type="file" id="advPolicyFileInput" class="file-input-hidden" accept=".pdf,.png,.jpg,.jpeg">
+              <button type="button" class="btn btn-outline btn-sm btn-block mt-1" id="advUploadPolicyBtn">
+                <span>📎 Upload Policy Document to Choose Best</span>
+              </button>
+            </div>
+
+            <form id="advisorForm" class="advisor-form">
+              <!-- Question 1: Who is this for? -->
+              <div class="form-group-field">
+                <label>1. Who are you insuring?</label>
+                <div class="radio-pills-group">
+                  <label class="radio-pill">
+                    <input type="radio" name="coverageType" value="individual" checked>
+                    <span>Individual (Self)</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="coverageType" value="family">
+                    <span>Family Floater (Self + Spouse + Kids)</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="coverageType" value="parents">
+                    <span>Senior Parents (55+ yrs)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Question 2: Age -->
+              <div class="form-row-2">
+                <div class="form-group-field">
+                  <label for="advAge">2. Eldest Member's Age</label>
+                  <select id="advAge" class="adv-select">
+                    <option value="25">18 – 30 Years</option>
+                    <option value="38" selected>31 – 45 Years</option>
+                    <option value="52">46 – 58 Years</option>
+                    <option value="65">59+ Years (Senior Citizen)</option>
+                  </select>
+                </div>
+
+                <div class="form-group-field">
+                  <label for="advSumInsured">3. Desired Sum Insured</label>
+                  <select id="advSumInsured" class="adv-select">
+                    <option value="5">₹5 Lakhs (Standard)</option>
+                    <option value="10" selected>₹10 Lakhs (Recommended)</option>
+                    <option value="25">₹25 Lakhs (Super Secure)</option>
+                    <option value="100">₹1 Crore (Unlimited)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Question 3: Pre-existing Conditions -->
+              <div class="form-group-field">
+                <label>4. Any Pre-Existing Health Conditions?</label>
+                <div class="checkbox-chips-group">
+                  <label class="chip-checkbox">
+                    <input type="checkbox" name="ped" value="diabetes">
+                    <span>Diabetes</span>
+                  </label>
+                  <label class="chip-checkbox">
+                    <input type="checkbox" name="ped" value="bp">
+                    <span>Hypertension / BP</span>
+                  </label>
+                  <label class="chip-checkbox">
+                    <input type="checkbox" name="ped" value="thyroid">
+                    <span>Thyroid</span>
+                  </label>
+                  <label class="chip-checkbox">
+                    <input type="checkbox" name="ped" value="heart">
+                    <span>Heart Condition</span>
+                  </label>
+                  <label class="chip-checkbox">
+                    <input type="checkbox" name="ped" value="none" checked>
+                    <span>None / Completely Healthy</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Question 4: Key Feature Priority -->
+              <div class="form-group-field">
+                <label for="advPriority">5. What is most important to you?</label>
+                <select id="advPriority" class="adv-select">
+                  <option value="no_room_cap" selected>🏨 No Room Rent Capping (Any Room Category)</option>
+                  <option value="low_waiting">⏳ Lowest Waiting Period for Pre-Existing Diseases (1-2 Yrs)</option>
+                  <option value="zero_copay">💰 0% Copayment (100% Payout by Insurer)</option>
+                  <option value="restoration">🔄 Unlimited 100% Policy Restoration Benefit</option>
+                  <option value="budget">🏷️ Maximum Value for Money / Lowest Premium</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-green btn-block glow-btn" id="findBestPolicyBtn">
+                <span>🤖 Analyze All Insurers & Give Best 2-3 Policies</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: AI Policy Recommendation Results -->
+          <div class="advisor-card results-card" id="advisorResultsBox">
+            <div class="card-head-bar">
+              <h3>🏆 AI Recommended Best Policies</h3>
+              <button class="btn btn-sm btn-speak" id="speakAdvisorResultsBtn">
+                <span>🔊 Read Advice Aloud</span>
+              </button>
+            </div>
+
+            <!-- Policy Results Container (Populated dynamically) -->
+            <div class="policy-recommendations-list" id="policyRecsList">
+              <!-- Dynamically populated with top 2-3 policies -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MULTILINGUAL AI VOICE ASSISTANT -->
+    <section class="multilingual-ai-section" id="multilingual-ai">
+      <div class="container">
+        <div class="section-title-wrap text-center">
+          <span class="pill-tag navy">Indian Multilingual NLP</span>
+          <h2 class="section-main-title">AI Voice Assistant in 6 Indian Languages</h2>
+          <p class="section-desc">
+            Speak or type in your own language. The assistant answers questions about insurance clauses, claim cuts, cashless approvals, and reads responses aloud in your language.
+          </p>
+        </div>
+
+        <div class="assistant-box-wrapper">
+          <div class="chat-header-panel">
+            <div class="chat-bot-id">
+              <span class="bot-emoji">🤖</span>
+              <div>
+                <strong>SmartClaim Multilingual Voice Companion</strong>
+                <span class="bot-status" id="chatLangStatus">Active Language: English &bull; Speech Audio Ready</span>
+              </div>
+            </div>
+            <div class="audio-wave-bars" id="audioWaveVisual">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="chat-dialogue-area" id="chatDialogueArea">
+            <div class="msg-bubble bot">
+              <p id="chatInitialMsg">
+                Namaste! I am your SmartClaim AI voice assistant. Ask me anything about room rent limits, copayments, waiting periods, or which health policy to choose.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick FAQ Questions -->
+          <div class="faq-chips-row">
+            <button class="faq-chip" data-ask="room_rent">🏨 Why was money deducted for room rent?</button>
+            <button class="faq-chip" data-ask="waiting">⏳ What is the 2-year waiting period?</button>
+            <button class="faq-chip" data-ask="copay">💰 What is copayment?</button>
+            <button class="faq-chip" data-ask="appeal">✍️ How do I file an appeal?</button>
+          </div>
+
+          <!-- Input Bar -->
+          <form id="assistantChatForm" class="chat-input-form">
+            <input type="text" id="assistantTextInput" class="chat-text-input" placeholder="Type your question in any language (e.g. हिन्दी, English, తెలుగు)..." autocomplete="off">
+            <button type="submit" class="btn btn-saffron chat-submit-btn">
+              <span>Ask & Speak</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="india-footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <div class="footer-brand">
+          <span class="chakra-mini">☸️</span>
+          <strong>SmartClaim India</strong> &bull; <em>Your Health Your Responsibility</em>
+        </div>
+        <p class="footer-desc">
+          Autonomous AI Claims Verification & InsurTech Decision Platform. Designed for Indian policyholders, hospitals, and insurers.
+        </p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-languages">
+          <span>Languages:</span>
+          <strong>English &bull; हिन्दी &bull; తెలుగు &bull; ಕನ್ನಡ &bull; தமிழ் &bull; മലയാളം</strong>
+        </div>
+        <p class="footer-copy">&copy; 2025–2026 SmartClaim Technologies. IRDAI Guideline Compliant.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PDF.js for Real-Time Client-Side PDF Text Extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
